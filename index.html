@@ -6,12 +6,11 @@
   <title>RupiahPintar - Edukasi Uang & Dompet Suara SLB</title>
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- A-Frame & MindAR Image Tracking -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-  <!-- HTML5 QR Code Scanner untuk Mode Cashless -->
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- Library dimuat dari folder vendor/ (lokal) supaya tidak bergantung CDN.
+       A-Frame 1.4.2 + MindAR 1.2.5 adalah pasangan versi yang sudah teruji. -->
+  <script src="vendor/aframe.min.js"></script>
+  <script src="vendor/mindar-image-aframe.prod.js"></script>
+  <script src="vendor/html5-qrcode.min.js"></script>
 </head>
 <body>
   <header>
@@ -33,7 +32,11 @@
         </div>
 
         <div id="ar-wrapper">
-          <div id="ar-scene-container" style="width:100%; height:100%;"></div>
+          <div id="ar-scene-container"></div>
+          <div id="ar-loading" class="hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <p id="ar-loading-text">Memuat sistem AR...</p>
+          </div>
           <div id="ar-overlay-info">
             <div id="ar-nominal">Siap Memindai</div>
             <div id="ar-detail">Tekan "Nyalakan Kamera AR" lalu arahkan ke uang Rupiah.</div>
